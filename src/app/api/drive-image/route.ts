@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 
 const DRIVE_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
+export const revalidate = 3600;
 
 const withResourceKey = (url: string, resourceKey?: string) =>
   resourceKey ? `${url}&resourcekey=${resourceKey}` : url;
@@ -35,6 +36,8 @@ export async function GET(request: NextRequest) {
   for (const candidate of candidates) {
     try {
       const upstream = await fetch(candidate, {
+        cache: "force-cache",
+        next: { revalidate },
         redirect: "follow",
         headers: {
           Accept: "image/*,*/*;q=0.8",

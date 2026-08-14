@@ -1188,6 +1188,7 @@ footer div {
 .photo-tile {
   display: block;
   width: 100%;
+  aspect-ratio: 4 / 5;
   border: 0;
   padding: 0;
   position: relative;
@@ -1204,7 +1205,10 @@ footer div {
 
 .photo-tile img {
   width: 100%;
+  height: 100%;
   display: block;
+  object-fit: cover;
+  background: #111;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

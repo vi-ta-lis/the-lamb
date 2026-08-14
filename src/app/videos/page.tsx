@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import SubpageChrome from "@/components/SubpageChrome";
 import Reveal from "@/components/Reveal";
-import { videos, asDriveEmbed, asDriveImage, asDriveImageFallback, type Video } from "@/data/media";
+import { videos, asDriveEmbed, asDriveImage, asDriveImageFallback, handleImageLoadError, type Video } from "@/data/media";
 
 export default function VideosPage() {
   const [video, setVideo] = useState<Video | null>(null);
@@ -31,7 +31,7 @@ export default function VideosPage() {
               <Reveal key={item.title} delay={index * 70} className="video-row">
                 <button className="video-row-inner" onClick={() => setVideo(item)}>
                   <span className="video-index">0{index + 1}</span>
-                  <span className="video-thumb"><img src={thumb} alt={`${item.title} thumbnail`} loading="lazy" onError={event => { if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback; }} /></span>
+                  <span className="video-thumb"><img src={thumb} alt={`${item.title} thumbnail`} loading="lazy" onError={event => handleImageLoadError(event.currentTarget, fallback)} /></span>
                   <span className="video-meta">
                     <span className="video-type">{item.type}</span>
                     <span className="video-title">{item.title}</span>
