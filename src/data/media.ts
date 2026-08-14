@@ -1,5 +1,4 @@
 export type Video = { title: string; type: string; drive: string };
-export const mediaPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Crect width='1200' height='900' fill='%23111111'/%3E%3Cpath d='M0 700 L340 430 L520 590 L760 330 L1200 760 L1200 900 L0 900 Z' fill='%231e1e1e'/%3E%3Ccircle cx='940' cy='230' r='88' fill='%232a2a2a'/%3E%3C/svg%3E";
 
 // Add links for the home slider only.
 export const homeVideos: Video[] = [
@@ -123,8 +122,5 @@ export const handleImageLoadError = (image: HTMLImageElement, fallback: string) 
   if (image.dataset.fallbackApplied !== "1" && image.src !== fallback) {
     image.dataset.fallbackApplied = "1";
     image.src = fallback;
-    return;
   }
-
-  image.src = mediaPlaceholder;
 };
